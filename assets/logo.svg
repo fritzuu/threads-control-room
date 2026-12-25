@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" fill="none">
+  <rect x="26" y="26" width="204" height="204" rx="44" fill="#111827" stroke="#374151" stroke-width="4"/>
+  <!-- Coordinator trunk -->
+  <path d="M68 128H116" stroke="#F9FAFB" stroke-width="14" stroke-linecap="round"/>
+  <!-- Parallel thread branches -->
+  <path d="M116 128C136 128 136 80 162 80H188" stroke="#60A5FA" stroke-width="12" stroke-linecap="round"/>
+  <path d="M116 128H188" stroke="#34D399" stroke-width="12" stroke-linecap="round"/>
+  <path d="M116 128C136 128 136 176 162 176H188" stroke="#FBBF24" stroke-width="12" stroke-linecap="round"/>
+  <!-- Nodes -->
+  <circle cx="68" cy="128" r="16" fill="#F9FAFB"/>
+  <circle cx="188" cy="80" r="13" fill="#60A5FA"/>
+  <circle cx="188" cy="128" r="13" fill="#34D399"/>
+  <circle cx="188" cy="176" r="13" fill="#FBBF24"/>
+</svg>

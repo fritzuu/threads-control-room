@@ -1,0 +1,21 @@
+{
+  "name": "threads-control-room",
+  "displayName": "Threads Control Room",
+  "description": "Claude-style Coordinator, Parallel Threads, and Unified Artifacts Library inside Google Antigravity. Spawn background threads, share lean briefs, track verification, and preview artifacts side by side.",
+  "version": "0.1.0",
+  "author": {
+    "name": "fritzuu",
+    "url": "https://github.com/fritzuu"
+  },
+  "homepage": "https://github.com/fritzuu/threads-control-room",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/fritzuu/threads-control-room"
+  },
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Open Threads Control Room and start a new project board for my app",
+    "Break this feature into parallel threads with lean briefs and track them in the Control Room",
+    "Register our PRD and design docs in the Unified Artifacts Library and export docs/THREADS.md"
+  ]
+}

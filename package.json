@@ -1,0 +1,41 @@
+{
+  "name": "threads-control-room",
+  "version": "0.1.0",
+  "description": "Open-source Google Antigravity plugin bringing Claude-style Projects, Parallel Threads, and a Unified Artifacts Library into Antigravity.",
+  "type": "module",
+  "license": "MIT",
+  "author": "fritzuu",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/fritzuu/threads-control-room"
+  },
+  "homepage": "https://github.com/fritzuu/threads-control-room",
+  "keywords": [
+    "antigravity",
+    "antigravity-plugin",
+    "mcp",
+    "mcp-app",
+    "parallel-threads",
+    "multi-agent",
+    "artifacts",
+    "vibe-coding"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "node scripts/build.mjs",
+    "test": "node --test test/*.test.mjs",
+    "check": "npm run typecheck && npm run build && npm test",
+    "start": "node dist/server.mjs --data-dir=./.local-data"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/ext-apps": "^1.0.0",
+    "@modelcontextprotocol/sdk": "^1.26.0",
+    "@types/node": "^22.10.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.7.0",
+    "zod": "^3.24.0"
+  }
+}

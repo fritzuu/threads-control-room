@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Threads Control Room</title>
+    <style>/*__INLINE_CSS__*/</style>
+  </head>
+  <body>
+    <div id="app" class="shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
+              <path d="M4 12H10M10 12C12 12 12 6.5 15 6.5H19M10 12H19M10 12C12 12 12 17.5 15 17.5H19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="4" cy="12" r="2" fill="currentColor"/>
+              <circle cx="19" cy="6.5" r="2" fill="#60A5FA"/>
+              <circle cx="19" cy="12" r="2" fill="#34D399"/>
+              <circle cx="19" cy="17.5" r="2" fill="#FBBF24"/>
+            </svg>
+          </div>
+          <div>
+            <h1 class="brand-title">Threads Control Room</h1>
+            <p class="brand-sub" id="capabilityHint">Parallel Coordinator &amp; Artifacts</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <select id="projectSelect" class="control control-sm" aria-label="Active project"></select>
+          <button id="newProjectBtn" class="btn btn-ghost btn-sm" type="button" title="Add project">+ Project</button>
+          <button id="refreshBtn" class="btn btn-ghost btn-sm" type="button" title="Refresh state">Refresh</button>
+        </div>
+      </header>
+
+      <section class="stats-row" aria-label="Thread summary">
+        <div class="stat-pill"><span class="dot dot-running"></span><span id="statRunning">0</span> Running</div>
+        <div class="stat-pill"><span class="dot dot-queued"></span><span id="statQueued">0</span> Queued</div>
+        <div class="stat-pill"><span class="dot dot-waiting"></span><span id="statWaiting">0</span> Waiting</div>
+        <div class="stat-pill"><span class="dot dot-done"></span><span id="statDone">0</span> Done</div>
+        <div class="stat-pill"><span class="dot dot-verified"></span><span id="statVerified">0</span> Verified</div>
+        <div class="stat-pill"><span class="dot dot-art"></span><span id="statArtifacts">0</span> Artifacts</div>
+      </section>
+
+      <nav class="tabs" role="tablist" aria-label="Control Room views">
+        <button id="tabThreads" class="tab tab-active" role="tab" aria-selected="true" type="button">Threads</button>
+        <button id="tabArtifacts" class="tab" role="tab" aria-selected="false" type="button">Artifacts</button>
+        <div class="tabs-spacer"></div>
+        <button id="primaryActionBtn" class="btn btn-primary btn-sm" type="button">+ New Thread</button>
+      </nav>
+
+      <div id="banner" class="banner hidden" role="status" aria-live="polite"></div>
+
+      <!-- New Project Inline Panel -->
+      <form id="projectForm" class="panel hidden">
+        <div class="panel-header">
+          <h2 class="panel-title">Create Project</h2>
+          <button type="button" class="btn btn-ghost btn-sm" data-close="projectForm">Cancel</button>
+        </div>
+        <div class="form-row">
+          <input id="projectNameInput" class="control" type="text" placeholder="e.g. landing-page, mobile-app" required maxlength="80" />
+          <button type="submit" class="btn btn-primary btn-sm">Create</button>
+        </div>
+      </form>
+
+      <!-- New Thread Form -->
+      <form id="threadForm" class="panel hidden">
+        <div class="panel-header">
+          <h2 class="panel-title">New Parallel Thread</h2>
+          <button type="button" class="btn btn-ghost btn-sm" data-close="threadForm">Cancel</button>
+        </div>
+        <div class="field">
+          <label for="thrTitle">Title</label>
+          <input id="thrTitle" class="control" type="text" placeholder="e.g. Auth middleware &amp; validation" required maxlength="140" />
+        </div>
+        <div class="field">
+          <label for="thrBrief">Lean Brief <span class="muted">(scope, goal, verify command)</span></label>
+          <textarea id="thrBrief" class="control" rows="3" placeholder="Build JWT refresh flow. Done when unit tests pass." required maxlength="2000"></textarea>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="thrBranch">Branch (optional)</label>
+            <input id="thrBranch" class="control" type="text" placeholder="feat/auth-refresh" maxlength="120" />
+          </div>
+          <div class="field">
+            <label for="thrTags">Tags (comma separated)</label>
+            <input id="thrTags" class="control" type="text" placeholder="backend, auth" maxlength="160" />
+          </div>
+        </div>
+        <div class="field" id="thrArtifactPickWrap">
+          <label>Attach Artifact Context <span class="muted">(paths only — saves tokens)</span></label>
+          <div id="thrArtifactPick" class="chip-grid"></div>
+        </div>
+        <div class="panel-footer">
+          <button type="button" class="btn btn-ghost btn-sm" id="saveThreadOnlyBtn">Save to Board</button>
+          <button type="submit" class="btn btn-primary btn-sm" id="spawnThreadSubmitBtn">Save &amp; Spawn Thread</button>
+        </div>
+      </form>
+
+      <!-- New Artifact Form -->
+      <form id="artifactForm" class="panel hidden">
+        <div class="panel-header">
+          <h2 class="panel-title">Register Artifact</h2>
+          <button type="button" class="btn btn-ghost btn-sm" data-close="artifactForm">Cancel</button>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="artTitle">Title</label>
+            <input id="artTitle" class="control" type="text" placeholder="e.g. Checkout Flow PRD" required maxlength="140" />
+          </div>
+          <div class="field">
+            <label for="artType">Type</label>
+            <select id="artType" class="control">
+              <option value="prd">prd</option>
+              <option value="plan">plan</option>
+              <option value="design">design</option>
+              <option value="code">code</option>
+              <option value="diagram">diagram</option>
+              <option value="report">report</option>
+              <option value="other">other</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="artSummary">1-Line Summary</label>
+          <input id="artSummary" class="control" type="text" placeholder="Key requirements and acceptance criteria for checkout." required maxlength="1000" />
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="artPath">Local Path (optional)</label>
+            <input id="artPath" class="control" type="text" placeholder="/path/to/docs/PRD.md" maxlength="500" />
+          </div>
+          <div class="field">
+            <label for="artUri">URL / URI (optional)</label>
+            <input id="artUri" class="control" type="text" placeholder="https://..." maxlength="600" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="artThread">Linked Thread (optional)</label>
+          <select id="artThread" class="control"></select>
+        </div>
+        <div class="panel-footer">
+          <button type="button" class="btn btn-ghost btn-sm" data-close="artifactForm">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm">Register Artifact</button>
+        </div>
+      </form>
+
+      <!-- Filters -->
+      <section class="toolbar">
+        <input id="searchInput" class="control control-sm search-input" type="search" placeholder="Search threads or artifacts..." />
+        <div id="filterPills" class="filter-pills"></div>
+      </section>
+
+      <!-- Main Lists -->
+      <main id="threadsView" class="list-view"></main>
+      <main id="artifactsView" class="list-view hidden"></main>
+    </div>
+
+    <script>/*__INLINE_JS__*/</script>
+  </body>
+</html>
